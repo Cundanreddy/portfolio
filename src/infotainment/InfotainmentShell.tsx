@@ -54,11 +54,7 @@ export default function InfotainmentShell({
           setExpanded(false);
           if (!isHome) navigate('/');
         }
-        if (action === 'back' && expanded) {
-          setExpanded(false);
-        } else if (action === 'back' && !isHome) {
-          navigate('/');
-        }
+        if (action === 'back' && expanded) setExpanded(false);
       }),
     [expanded, isHome, navigate, setExpanded],
   );

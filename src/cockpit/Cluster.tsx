@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { engineConfig } from '../engine/config';
 import { engineStore } from '../engine/store';
 import { useEngineAudio } from '../audio/useEngineAudio';
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from '../theme/uiPreferences';
 
 const startAngle = -130;
 const endAngle = 130;
@@ -195,12 +199,12 @@ export default function Cluster() {
     let speedAngle = startAngle;
     let tachVelocity = 0;
     let speedVelocity = 0;
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let reduceMotion = motionPreference.matches;
-    const handleMotionPreference = (event: MediaQueryListEvent) => {
-      reduceMotion = event.matches;
+    let reduceMotion = shouldReduceMotion();
+    const handleMotionPreference = () => {
+      reduceMotion = shouldReduceMotion();
     };
-    motionPreference.addEventListener('change', handleMotionPreference);
+    const unsubscribeMotionPreference =
+      subscribeMotionPreference(handleMotionPreference);
 
     const animate = (time: number) => {
       const dt = previousTime === 0 ? 0 : Math.min((time - previousTime) / 1000, 0.05);
@@ -263,7 +267,7 @@ export default function Cluster() {
     frame = window.requestAnimationFrame(animate);
     return () => {
       window.cancelAnimationFrame(frame);
-      motionPreference.removeEventListener('change', handleMotionPreference);
+      unsubscribeMotionPreference();
     };
   }, []);
 

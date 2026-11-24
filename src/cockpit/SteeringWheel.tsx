@@ -8,9 +8,13 @@ import {
 } from 'react';
 import WheelArtwork from './WheelArtwork';
 import WheelButtons from './WheelButtons';
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from '../theme/uiPreferences';
 
 const rotationLimit = 120;
-const recoilTimeConstantSeconds = 0.38;
+const recoilTimeConstantSeconds = 0.7;
 const keyboardTurnSpeed = 100;
 const keyboardAccelerationSeconds = 0.14;
 
@@ -107,12 +111,14 @@ export default function SteeringWheel() {
   }, [returnToCenter]);
 
   useEffect(() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    prefersReducedMotion.current = motionPreference.matches;
-    const updateMotionPreference = (event: MediaQueryListEvent) => {
-      prefersReducedMotion.current = event.matches;
-      if (event.matches && !draggingRef.current) returnToCenter();
+    const updateMotionPreference = () => {
+      const reduced = shouldReduceMotion();
+      prefersReducedMotion.current = reduced;
+      if (reduced && !draggingRef.current) returnToCenter();
     };
+    updateMotionPreference();
+    const unsubscribeMotionPreference =
+      subscribeMotionPreference(updateMotionPreference);
     const handleWindowBlur = () => {
       if (
         activePointerIdRef.current !== null &&
@@ -130,11 +136,10 @@ export default function SteeringWheel() {
       if (document.hidden) handleWindowBlur();
     };
 
-    motionPreference.addEventListener('change', updateMotionPreference);
     window.addEventListener('blur', handleWindowBlur);
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
-      motionPreference.removeEventListener('change', updateMotionPreference);
+      unsubscribeMotionPreference();
       window.removeEventListener('blur', handleWindowBlur);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       stopSpring();

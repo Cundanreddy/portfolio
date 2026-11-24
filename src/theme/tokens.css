@@ -40,3 +40,21 @@
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
+
+[data-style="sport"] {
+  --accent: #f0a641;
+  --accent-soft: rgb(240 166 65 / 16%);
+  --accent-glow: rgb(240 166 65 / 40%);
+}
+
+[data-style="luxury"] {
+  --accent: #c4ad7e;
+  --accent-soft: rgb(196 173 126 / 16%);
+  --accent-glow: rgb(196 173 126 / 38%);
+}
+
+[data-style="ev"] {
+  --accent: #52dff5;
+  --accent-soft: rgb(82 223 245 / 16%);
+  --accent-glow: rgb(82 223 245 / 42%);
+}

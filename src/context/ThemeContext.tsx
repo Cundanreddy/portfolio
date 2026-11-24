@@ -9,15 +9,26 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
+function readThemePreference(): Theme {
+  try {
     const savedTheme = localStorage.getItem('theme');
     return savedTheme === 'dark' || savedTheme === 'night' ? 'night' : 'day';
-  });
+  } catch (error) {
+    console.warn('Unable to read theme preference.', error);
+    return 'day';
+  }
+}
+
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setTheme] = useState<Theme>(readThemePreference);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      console.warn('Unable to save theme preference.', error);
+    }
   }, [theme]);
 
   const toggleTheme = () => {

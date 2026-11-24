@@ -2,11 +2,16 @@ import {
   useCallback,
   useEffect,
   useRef,
-  useState,
+  useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { navBack, navHome, navSelect } from '../infotainment/nav';
 import { engineStore } from '../engine/store';
+import {
+  getControlsHintVisible,
+  setControlsHintVisible,
+  subscribeControlsHint,
+} from './controlsHint';
 
 const throttleRampSeconds = 0.6;
 
@@ -28,7 +33,11 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
 }
 
 export default function Pedal() {
-  const [hintVisible, setHintVisible] = useState(true);
+  const hintVisible = useSyncExternalStore(
+    subscribeControlsHint,
+    getControlsHintVisible,
+    getControlsHintVisible,
+  );
   const pedalRef = useRef<HTMLButtonElement>(null);
   const activePointerIdRef = useRef<number | null>(null);
   const pressedKeysRef = useRef(new Set<string>());
@@ -203,7 +212,7 @@ export default function Pedal() {
             type="button"
             className="cockpit-controls-hint-dismiss"
             aria-label="Dismiss controls hint"
-            onClick={() => setHintVisible(false)}
+            onClick={() => setControlsHintVisible(false)}
           >
             ×
           </button>

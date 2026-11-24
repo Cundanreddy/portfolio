@@ -9,6 +9,10 @@ import ScreenSlot from './ScreenSlot';
 import SteeringWheel from './SteeringWheel';
 import Windshield from './Windshield';
 import { useInfotainment } from '../infotainment/useInfotainment';
+import {
+  shouldReduceMotion,
+  subscribeMotionPreference,
+} from '../theme/uiPreferences';
 import './cockpit.css';
 
 interface CockpitStageProps {
@@ -21,31 +25,35 @@ export default function CockpitStage({ children }: CockpitStageProps) {
 
   useEffect(() => {
     const stage = stageRef.current;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!stage || reducedMotion.matches) return;
+    if (!stage) return;
 
+    const resetParallax = () => {
+      stage.style.setProperty('--parallax-x', '0px');
+      stage.style.setProperty('--parallax-y', '0px');
+    };
     const handlePointerMove = (event: PointerEvent) => {
-      if (reducedMotion.matches) return;
+      if (shouldReduceMotion()) {
+        resetParallax();
+        return;
+      }
       const bounds = stage.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
       stage.style.setProperty('--parallax-x', `${x * 10}px`);
       stage.style.setProperty('--parallax-y', `${y * 10}px`);
     };
-
-    const resetParallax = () => {
-      stage.style.setProperty('--parallax-x', '0px');
-      stage.style.setProperty('--parallax-y', '0px');
-    };
+    const unsubscribeMotionPreference =
+      subscribeMotionPreference(() => {
+        if (shouldReduceMotion()) resetParallax();
+      });
 
     stage.addEventListener('pointermove', handlePointerMove);
     stage.addEventListener('pointerleave', resetParallax);
-    reducedMotion.addEventListener('change', resetParallax);
 
     return () => {
       stage.removeEventListener('pointermove', handlePointerMove);
       stage.removeEventListener('pointerleave', resetParallax);
-      reducedMotion.removeEventListener('change', resetParallax);
+      unsubscribeMotionPreference();
     };
   }, []);
 

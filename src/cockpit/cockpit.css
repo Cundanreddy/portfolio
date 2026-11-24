@@ -800,32 +800,51 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cockpit-parallax {
+  :root:not([data-reduce-motion="false"]) .cockpit-parallax {
     transition: none;
     transform: none !important;
   }
 
-  .cockpit-dashboard {
+  :root:not([data-reduce-motion="false"]) .cockpit-dashboard {
     transition: none;
   }
 
-  .cockpit-paddle,
-  .wheel-button-group button,
-  .cockpit-pedal-surface {
+  :root:not([data-reduce-motion="false"]) .cockpit-paddle,
+  :root:not([data-reduce-motion="false"]) .wheel-button-group button,
+  :root:not([data-reduce-motion="false"]) .cockpit-pedal-surface {
     transition: none;
   }
 
-  .cluster-gear.is-flashing {
+  :root:not([data-reduce-motion="false"]) .cluster-gear.is-flashing {
     animation-duration: 1ms;
   }
 
-  .cockpit-screen {
+  :root:not([data-reduce-motion="false"]) .cockpit-screen {
     transition: none;
   }
 
-  .cockpit-expanded-dimmer {
+  :root:not([data-reduce-motion="false"]) .cockpit-expanded-dimmer {
     animation-duration: 1ms;
   }
+}
+
+[data-reduce-motion="true"] .cockpit-parallax {
+  transition: none !important;
+  transform: none !important;
+}
+
+[data-reduce-motion="true"] .cockpit-dashboard,
+[data-reduce-motion="true"] .cockpit-paddle,
+[data-reduce-motion="true"] .wheel-button-group button,
+[data-reduce-motion="true"] .cockpit-pedal-surface,
+[data-reduce-motion="true"] .cockpit-screen {
+  transition: none !important;
+}
+
+[data-reduce-motion="true"] .cluster-gear.is-flashing,
+[data-reduce-motion="true"] .cockpit-expanded-dimmer {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
 }
 
 @media (max-width: 767px), (orientation: portrait) {

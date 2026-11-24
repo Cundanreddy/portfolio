@@ -6,9 +6,9 @@ export interface ContactLink {
 
 export const profile = {
   name: 'Cundaneswara Reddy',
-  title: 'Embedded Engineer',
+  title: 'Android & Android Automotive Engineer',
   tagline:
-    'I am passionately seeking a challenging and growth-oriented opportunity in Embedded Technology where I can leverage my technical skills and continuously grow through learning and teamwork.',
+    'Android and Android Automotive engineer with experience in embedded C/C++, platform development, audio systems, and xTS failure triage.',
   location: 'TODO: Add location',
   contactLinks: [
     {

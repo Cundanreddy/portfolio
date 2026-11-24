@@ -1,0 +1,227 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Cundaneswara Reddy
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\footskip}{4.08003pt}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\input{glyphtounicode}
+% Font options
+\usepackage[sfdefault]{roboto}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small\textbf{#1} & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Cundaneswara Reddy} \\ \vspace{5pt}
+    \small 
+    \faPhone\ +91 9441143655 $|$ 
+    \href{mailto:cundan1209@gmail.com}{\faEnvelope\ cundan1209@gmail.com} $|$ 
+    \href{https://linkedin.com/in/cundaneswara-reddy}{\faLinkedin\ LinkedIn} $|$
+    \href{https://portfolio}{\faGlobe\ Portfolio}
+\end{center}
+%-----------PROFESSIONAL SUMMARY-----------
+\section{Professional Summary}
+\small{Android and Android Automotive (AAOS) engineer with 3+ years of hands-on experience in C/C++ development, real-time embedded programming and Android platform development. Currently working on AAOS builds and xTS (CTS/VTS/GTS/STS) failure triage, root cause analysis and fixes for automotive programs. Proficient in design patterns, hardware--software integration, Android Audio HAL (HIDL/AIDL), AOSP internals, and communication protocols including SPI, I2C, and I2S. Successfully delivered production-ready solutions across consumer electronics, automotive and smart device ecosystems. Achieved measurable performance improvements, including a 90\% reduction in testing time, a 30\% increase in interface efficiency, and an 80\% optimization in MCPS usage. Strong analytical and problem-solving skills with proven ability to collaborate effectively in cross-functional teams, ensuring efficient development and high-quality delivery of embedded and Android system solutions.}
+%-----------SKILLS-----------
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: C, C++, Python, Java, Kotlin, Shell Scripting} \\
+     \textbf{Design \& Architecture}{: Object-Oriented Design, Design Patterns, MVVM, System Architecture} \\
+     \textbf{Operating Systems}{: Linux (Development \& Debugging), RTOS, Android (AOSP), Android Automotive OS (AAOS)} \\
+     \textbf{Android Platform}{: Audio HAL (HIDL/AIDL), AudioFlinger, Android NDK, Android Services, IPC (Binder/AIDL), AOSP Build System, AAOS Image Builds} \\
+     \textbf{Android Testing \& Debugging}{: xTS (CTS, VTS, GTS, STS), Root Cause Analysis (RCA), Logcat, Bugreport Analysis, Failure Triage} \\
+     \textbf{Communication Protocols}{: CAN, UART, I2C, SPI, I2S, TCP/IP} \\
+     \textbf{Embedded Systems}{: SHARC, HiFi DSPs, STM32, Device Drivers, ARM Cortex-M} \\
+     \textbf{Tools \& Technologies}{: GDB, Git, JTAG, MATLAB, Android Studio, CMake, Oscilloscope, Logic Analyzer} \\
+     \textbf{DevOps \& CI/CD}{: GitHub Actions, GitLab CI/CD, Automated Cross-Compilation Pipelines, Build Automation, Regression Testing} \\
+     \textbf{Concurrency \& Performance}{: Multithreading, Thread Synchronization, Performance Optimization, Memory Management, Inter-Process Communication (IPC)} \\
+     \textbf{Core Competencies}{: Analytical Problem-solving, Team Collaboration, Agile Practices, Code Profiling, Cross-compilation}
+    }}
+ \end{itemize}
+%-----------EXPERIENCE-----------
+\section{Work Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Software Engineer -- Android Automotive}{June 2026 -- Present}
+      {P3 Group}{}
+      \resumeItemListStart
+        \resumeItem{Work on Android Automotive OS (AAOS) builds, including building, integrating and validating platform images for automotive programs}
+        \resumeItem{Perform root cause analysis (RCA) of xTS (CTS/VTS/GTS/STS) failures, tracing issues across framework, HAL and vendor layers using logs and bugreports}
+        \resumeItem{Troubleshoot and fix the identified issues to bring failing xTS test cases to pass and improve overall test pass rates}
+        \resumeItem{Collaborate with cross-functional and customer teams to report findings, track fixes and support releases}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Systems Engineer}{January 2023 -- May 2026}
+      {Jasmin Infotech}{}
+      \resumeItemListStart
+        \resumeItem{Designed and developed an Android service for Electric Scooter's Dashboard to synthesize engine sounds using C++ NDK, AIDL-based IPC, and Android Studio; interfaced with the Android audio framework via AudioFlinger pipeline}
+        \resumeItem{Gained working knowledge of Android Audio HAL interface (HIDL/AIDL) and the AOSP audio stack, including AudioFlinger, audio policy, and HAL-to-framework communication}
+        \resumeItem{Implemented different communication protocols like CAN, TCP/IP, UART, I2S, SPI with focus on reliability and performance}
+        \resumeItem{Successfully integrated DTSX library into HiFi 5 DSP processor using advanced C++ features and optimization techniques}
+        \resumeItem{Implemented SPI-based file access system, resulting in a 90\% reduction in testing time through efficient I/O handling}
+        \resumeItem{Improved UART message handling efficiency in microcontrollers by 30\%, optimizing data parsing and interrupt management using object-oriented design principles}
+        \resumeItem{Set up and maintained CI/CD pipelines using GitHub Actions and GitLab CI to automate cross-compilation, build verification, and regression testing across embedded and Android projects}
+        \resumeItem{Collaborated with cross-functional teams to understand system requirements, analyze technical challenges, and deliver timely solutions}
+        \resumeItem{Successfully delivered key projects on time, including Engine sound synthesis, DTS integration, host control, and rear speaker detection}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Karunya University}{2019 -- 2023}
+      {Bachelor of Technology in Electronics \& Communication Engineering}{CGPA: 9/10}
+  \resumeSubHeadingListEnd
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+        {\textbf{xTS Testing and RCA for Cariad (AAOS)} $|$ \emph{P3 Group}}{}
+        \resumeItemListStart
+          \resumeItem{Ran xTS suites (CTS, VTS, GTS, STS) on AAOS builds for the Cariad program and analyzed failing test cases}
+          \resumeItem{Performed root cause analysis of failures by studying logcat, bugreports and test logs across framework, HAL and vendor components}
+          \resumeItem{Identified and fixed the issues behind failures, and coordinated with the relevant teams where changes were needed outside the owned modules}
+          \resumeItem{Supported AAOS build validation by verifying fixes against xTS runs and tracking failures to closure}
+          \resumeItem{Worked closely with customer and cross-functional teams to report status and deliver fixes on schedule}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\textbf{Engine Sound Synthesis (Android-based)}}{}
+        \resumeItemListStart
+          \resumeItem{Implemented engine sounds into an Android service from Pd (Pure Data) audio generator files using Native C++ }
+          \resumeItem{Leveraged Native C++ via NDK toolset and AIDL-based IPC to expose the audio engine as a bindable Android service, enabling low-latency inter-process audio control}
+          \resumeItem{Interfaced with the Android audio framework through the AudioFlinger pipeline; applied pre and post processing using real-time DSP algorithms to enhance audio output quality}
+          \resumeItem{Followed AOSP Audio HAL conventions to structure the native audio service, ensuring compatibility with Android's audio policy and routing mechanisms}
+          \resumeItem{Created a User Interface to simulate EV inputs like CAN data for testing and verifying different sound configurations}
+          \resumeItem{Set up GitHub Actions workflows to automate NDK/Gradle builds, AIDL interface checks, and lint validation on every pull request, reducing manual build verification effort}
+          \resumeItem{Integrated automated unit and instrumentation test execution into the CI pipeline to continuously validate audio service behavior across code changes}
+          \resumeItem{Worked closely with clients and cross-functional teams to gather requirements and deliver solutions}
+        \resumeItemListEnd
+        
+    \resumeProjectHeading
+        {\textbf{DTS on HiFi}}{}
+        \resumeItemListStart
+          \resumeItem{Integrated DTSX and Virtual X library on the HiFi 5 DSP processor}
+          \resumeItem{Developed a framework to handle all DTS commands to enhance the user experience}
+          \resumeItem{Enhanced file handling efficiency by integrating SPI-based file access, cutting runtime by 90\%}
+          \resumeItem{Developed HAL driver package to operate the configurations from application}
+          \resumeItem{Applied DSP-specific intrinsics to optimize the cycles}
+          \resumeItem{Ported and built the DTS library with HiFi configuration using CMake}
+          \resumeItem{Documented cycle profiling results to optimize individual modules}
+          \resumeItem{Built a GitLab CI pipeline to automate cross-compilation of the HiFi 5 firmware and DTS library on every commit, catching build breakages early}
+          \resumeItem{Automated cycle-profiling and regression checks within the CI pipeline to flag DSP performance regressions before release}
+        \resumeItemListEnd
+        
+    \resumeProjectHeading
+        {\textbf{Host Control on HiFi}}{}
+        \resumeItemListStart
+          \resumeItem{Designed and implemented a Python GUI for users to communicate with MCUs and send commands}
+          \resumeItem{Improved UART message handling efficiency in microcontrollers by 30\% using design patterns and optimized data parsing algorithms}
+          \resumeItem{Established inter-core communication between MCU and HiFi cores using IPC shared memory}
+          \resumeItem{Collaborated with internal teams to analyze requirements and deliver robust solutions}
+        \resumeItemListEnd
+        
+    \resumeProjectHeading
+        {\textbf{Rear Speaker Detection using ADSP 21569 and Raspberry Pi}}{}
+        \resumeItemListStart
+          \resumeItem{Design and development of correlation-based distance and direction algorithms using MATLAB}
+          \resumeItem{Integration of direction algorithm into RPI and distance algorithm into ADSP 21569}
+          \resumeItem{Developed the framework for direction detection in RPI and A2B system on SHARC}
+          \resumeItem{Integrated UART on ADSP and RPI for triggering and routing results into a GUI; structured the signal flow to mirror Android's audio routing and policy model}
+        \resumeItemListEnd
+        
+  \resumeSubHeadingListEnd
+%-----------ADDITIONAL PROJECTS-----------
+\section{Additional Projects}
+  \resumeSubHeadingListStart
+  
+    \resumeProjectHeading
+        {\textbf{Automatic Control Unit} $|$ \emph{Bharat Dynamics Limited (BDL), Bhanur, Hyderabad}}{}
+        \resumeItemListStart
+          \resumeItem{Tested and analyzed the working of the automatic control unit, a crucial component of the missile launcher at BDL}
+        \resumeItemListEnd
+        
+    \resumeProjectHeading
+        {\textbf{Low Power Latch Based Thermometer-Code Shift Register for SAR-ADC}}{}
+        \resumeItemListStart
+          \resumeItem{Designed a low-power SAR-ADC using a thermometer code shift register in the Cadence tool, achieving significant reductions in power consumption and area occupied}
+        \resumeItemListEnd
+        
+  \resumeSubHeadingListEnd
+%-----------TRAINING AND PUBLICATIONS-----------
+\section{Training and Publications}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+        {\textbf{Audio Workshops}}{}
+        \resumeItemListStart
+          \resumeItem{Actively participated and presented in Audio workshops within the organization, covering Android audio stack internals and HAL integration}
+        \resumeItemListEnd
+    \resumeProjectHeading
+        {\textbf{Published Paper}}{}
+        \resumeItemListStart
+          \resumeItem{Published a paper titled ``Design and Implementation of Low Power Unidirectional Shift Register'' in 2023 4th International Conference on Signal Processing and Communication (ICSPC)}
+        \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\end{document}
