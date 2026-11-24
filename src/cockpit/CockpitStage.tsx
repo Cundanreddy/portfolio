@@ -3,7 +3,7 @@ import CabinFrame from './CabinFrame';
 import CenterConsole from './CenterConsole';
 import CockpitDashboard from './CockpitDashboard';
 import CompactControls from './CompactControls';
-import InstrumentCluster from './InstrumentCluster';
+import Cluster from './Cluster';
 import PaddleShifters from './PaddleShifters';
 import ScreenSlot from './ScreenSlot';
 import SteeringWheel from './SteeringWheel';
@@ -58,7 +58,7 @@ export default function CockpitStage({ children }: CockpitStageProps) {
         <Windshield />
         <CabinFrame />
         <CockpitDashboard />
-        <InstrumentCluster />
+        <Cluster />
         <PaddleShifters />
         <SteeringWheel />
         <CenterConsole />

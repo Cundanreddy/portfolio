@@ -146,6 +146,147 @@
   filter: drop-shadow(0 1rem 1rem #000b);
 }
 
+.cluster-gauge-track {
+  fill: none;
+  stroke: #39515a;
+  stroke-width: 4;
+}
+
+.cluster-redline {
+  fill: none;
+  stroke: #ff5b50;
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px #ff5b5080);
+}
+
+.cluster-tick {
+  stroke: #6b8288;
+  stroke-width: 1.5;
+}
+
+.cluster-tick-major {
+  stroke: #d3e4e6;
+  stroke-width: 2.5;
+}
+
+.cluster-label,
+.cluster-unit,
+.cluster-small-readout,
+.cluster-live-readout {
+  fill: #c4d7da;
+  font-family: var(--font-mono);
+}
+
+.cluster-label {
+  font-size: 13px;
+}
+
+.cluster-unit {
+  fill: #8ca4a9;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.cluster-needle {
+  transform-box: view-box;
+  transition: none;
+}
+
+.cluster-needle-cap {
+  fill: #d9f9ff;
+  filter: drop-shadow(0 0 5px var(--accent-glow));
+}
+
+.cluster-gear {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 700;
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.cluster-status {
+  fill: #95adb2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.cluster-display {
+  fill: #0b1416;
+  stroke: #30464b;
+  stroke-width: 1.5;
+}
+
+.cluster-small-readout {
+  fill: var(--accent);
+  font-size: 12px;
+}
+
+.cluster-live-readout {
+  fill: #a9c2c7;
+  font-size: 13px;
+}
+
+.engine-debug-panel {
+  position: absolute;
+  z-index: 16;
+  top: 1rem;
+  left: 1rem;
+  display: grid;
+  width: min(22rem, calc(100% - 2rem));
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #53666a;
+  border-radius: 0.75rem;
+  background: #0b1113f2;
+  box-shadow: 0 0.75rem 2rem #000b;
+  color: #e7eef0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.engine-debug-throttle {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.engine-debug-throttle input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.engine-debug-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.engine-debug-actions button {
+  min-height: 2rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #40565b;
+  border-radius: 0.4rem;
+  background: #182326;
+  color: inherit;
+  cursor: pointer;
+}
+
+.engine-debug-actions button:focus-visible,
+.engine-debug-throttle input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.engine-debug-panel p {
+  margin: 0;
+  color: #a8b8bb;
+  font-size: 0.7rem;
+}
+
 .cockpit-screen {
   z-index: 2;
   top: 25%;
