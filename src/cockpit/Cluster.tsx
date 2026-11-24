@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { engineConfig } from '../engine/config';
 import { engineStore } from '../engine/store';
+import { useEngineAudio } from '../audio/useEngineAudio';
 
 const startAngle = -130;
 const endAngle = 130;
@@ -96,6 +97,7 @@ interface DebugPanelProps {
 
 function DebugPanel({ ignition }: DebugPanelProps) {
   const [throttle, setThrottle] = useState(engineStore.readLive().throttle);
+  const { setIgnition } = useEngineAudio();
 
   return (
     <aside className="engine-debug-panel" aria-label="Engine debug controls">
@@ -122,7 +124,7 @@ function DebugPanel({ ignition }: DebugPanelProps) {
         <button type="button" onClick={engineStore.shiftUp}>
           Shift up
         </button>
-        <button type="button" onClick={() => engineStore.setIgnition(!ignition)}>
+        <button type="button" onClick={() => void setIgnition(!ignition)}>
           Ignition {ignition ? 'off' : 'on'}
         </button>
       </div>

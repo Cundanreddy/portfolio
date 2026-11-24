@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react';
 import { engineStore } from '../engine/store';
+import { useEngineAudio } from '../audio/useEngineAudio';
 import Pedal from './Pedal';
 
 export default function CompactControls() {
+  const { setIgnition } = useEngineAudio();
   const { ignition } = useSyncExternalStore(
     engineStore.subscribe,
     engineStore.getSnapshot,
@@ -24,7 +26,7 @@ export default function CompactControls() {
         className={`compact-control compact-start mobile-control${ignition ? ' is-on' : ''}`}
         aria-label={`Turn ignition ${ignition ? 'off' : 'on'}`}
         aria-pressed={ignition}
-        onClick={() => engineStore.setIgnition(!ignition)}
+        onClick={() => void setIgnition(!ignition)}
       >
         {ignition ? 'STOP' : 'START'}
       </button>

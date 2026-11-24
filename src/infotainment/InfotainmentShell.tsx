@@ -65,9 +65,9 @@ export default function InfotainmentShell({
 
   return (
     <div className={`infotainment-shell${ignition ? '' : ' is-standby'}`}>
+      <StatusBar />
       {ignition ? (
         <>
-          <StatusBar />
           <div className="infotainment-content">
             {!bootComplete ? (
               <BootSequence ignited={ignition} onComplete={completeBoot} />

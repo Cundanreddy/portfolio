@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import { engineStore } from '../engine/store';
+import { useEngineAudio } from '../audio/useEngineAudio';
 
 export default function CenterConsole() {
+  const { setIgnition } = useEngineAudio();
   const { ignition } = useSyncExternalStore(
     engineStore.subscribe,
     engineStore.getSnapshot,
@@ -15,7 +17,7 @@ export default function CenterConsole() {
         className={`cockpit-start-button${ignition ? ' is-on' : ''}`}
         aria-label={`Turn ignition ${ignition ? 'off' : 'on'}`}
         aria-pressed={ignition}
-        onClick={() => engineStore.setIgnition(!ignition)}
+        onClick={() => void setIgnition(!ignition)}
       >
         <span className="cockpit-start-ring" aria-hidden="true" />
         <span>{ignition ? 'STOP' : 'START'}</span>

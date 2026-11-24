@@ -13,11 +13,30 @@
 }
 
 .infotainment-shell.is-standby {
+  position: relative;
   display: grid;
   place-items: center;
   background:
     radial-gradient(ellipse at 50% 45%, #101a1d 0, #070a0b 70%),
     #070a0b;
+}
+
+.infotainment-shell.is-standby .infotainment-statusbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border: 0;
+  background: transparent;
+  color: #647276;
+}
+
+.infotainment-shell.is-standby .infotainment-statusbar .infotainment-clock {
+  color: #7e8d91;
+}
+
+.infotainment-shell.is-standby .infotainment-statusbar .infotainment-icon-button {
+  color: #7e8d91;
 }
 
 .infotainment-standby {
@@ -116,6 +135,64 @@
 .infotainment-dock-button svg {
   width: 1.1rem;
   height: 1.1rem;
+}
+
+.infotainment-audio-error {
+  max-width: 13rem;
+  overflow: hidden;
+  color: #a7443e;
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-settings {
+  display: grid;
+  max-width: 32rem;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+
+.audio-settings h2,
+.audio-settings p {
+  margin: 0;
+}
+
+.audio-settings h2 {
+  font-size: 1.1rem;
+}
+
+.audio-settings p {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.audio-settings-mute {
+  justify-self: start;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.audio-settings-volume {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem 0.7rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.audio-settings-volume input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--color-primary);
 }
 
 .infotainment-content {
