@@ -139,6 +139,7 @@ export default function Cluster() {
   );
   const [debugVisible, setDebugVisible] = useState(false);
   const [clock, setClock] = useState(() => formatClock(new Date()));
+  const [shiftFlash, setShiftFlash] = useState<'up' | 'down' | null>(null);
   const rpmNeedle = useRef<SVGGElement>(null);
   const speedNeedle = useRef<SVGGElement>(null);
   const rpmReadout = useRef<SVGTextElement>(null);
@@ -159,6 +160,21 @@ export default function Cluster() {
   useEffect(() => {
     const interval = window.setInterval(() => setClock(formatClock(new Date())), 60_000);
     return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    let timeout: number | undefined;
+    const unsubscribe = engineStore.subscribeEvents((event) => {
+      if (event.type !== 'shiftUp' && event.type !== 'shiftDown') return;
+      setShiftFlash(event.type === 'shiftUp' ? 'up' : 'down');
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(() => setShiftFlash(null), 550);
+    });
+
+    return () => {
+      unsubscribe();
+      window.clearTimeout(timeout);
+    };
   }, []);
 
   useEffect(() => {
@@ -256,7 +272,7 @@ export default function Cluster() {
   return (
     <>
       <svg
-        className="cockpit-instrument-cluster cockpit-parallax"
+        className={`cockpit-instrument-cluster cockpit-parallax${snapshot.ignition ? '' : ' is-ignition-off'}`}
         viewBox="0 0 640 370"
         role="img"
         aria-label={`Engine cluster. ${snapshot.ignition ? `${snapshot.gear} gear` : 'Parked'}, ${snapshot.limiter ? 'limiter active' : 'limiter inactive'}.`}
@@ -280,7 +296,7 @@ export default function Cluster() {
         <path d="M32 297Q48 48 320 45t288 252l-32 31H65Z" fill="url(#cluster-glass)" />
         {[tachCenter, speedCenter].map((center, index) => (
           <g key={center.x}>
-            <circle cx={center.x} cy={center.y} r="116" fill="url(#cluster-face)" stroke="#27383d" strokeWidth="2" />
+            <circle className="cluster-gauge-face" cx={center.x} cy={center.y} r="116" fill="url(#cluster-face)" stroke="#27383d" strokeWidth="2" />
             <path
               d={arcPath(center, gaugeRadius, startAngle, endAngle)}
               className="cluster-gauge-track"
@@ -314,11 +330,24 @@ export default function Cluster() {
             <circle cx={center.x} cy={center.y} r="8" className="cluster-needle-cap" />
           </g>
         ))}
-        <text x="320" y="188" className="cluster-gear" textAnchor="middle">
+        <text
+          x="320"
+          y="188"
+          className={`cluster-gear${shiftFlash ? ` is-flashing shift-${shiftFlash}` : ''}`}
+          textAnchor="middle"
+        >
           {snapshot.ignition ? snapshot.gear : 'P'}
         </text>
         <text x="320" y="212" className="cluster-status" textAnchor="middle">
-          {snapshot.limiter ? 'LIMIT' : snapshot.ignition ? 'READY' : 'OFF'}
+          {shiftFlash
+            ? shiftFlash === 'up'
+              ? 'UPSHIFT'
+              : 'DOWNSHIFT'
+            : snapshot.limiter
+              ? 'LIMIT'
+              : snapshot.ignition
+                ? 'READY'
+                : ''}
         </text>
         <rect x="269" y="239" width="102" height="70" rx="8" className="cluster-display" />
         <text x="320" y="262" className="cluster-small-readout" textAnchor="middle">

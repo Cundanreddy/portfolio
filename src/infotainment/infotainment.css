@@ -12,6 +12,44 @@
   font-family: var(--font-sans);
 }
 
+.infotainment-shell.is-standby {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #101a1d 0, #070a0b 70%),
+    #070a0b;
+}
+
+.infotainment-standby {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  color: #647276;
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 0.9vw, 0.78rem);
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.infotainment-standby-mark {
+  display: grid;
+  width: clamp(2.4rem, 4vw, 3.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 0.45rem;
+  border: 1px solid #273538;
+  border-radius: 0.85rem;
+  color: #71858a;
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 700;
+}
+
+.infotainment-standby strong {
+  color: #93a2a5;
+  font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+}
+
 .infotainment-statusbar {
   z-index: 2;
   display: flex;
