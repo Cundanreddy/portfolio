@@ -494,7 +494,7 @@ Phase 8: Polish. Do only this phase. No new dependencies.
 Acceptance criteria: run Lighthouse and list scores; list any remaining issues.
 build + lint pass.
 ````
-
+done
 ---
 
 ## Phase 9: Swap in the C++/WASM engine (when your code is ready)
