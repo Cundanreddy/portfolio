@@ -141,7 +141,7 @@
 
 .cockpit-instrument-cluster {
   z-index: 3;
-  top: 44%;
+  top: 28%;
   left: 5%;
   width: 32%;
   height: auto;
@@ -438,10 +438,10 @@
 
 .cockpit-steering-wheel {
   z-index: 4;
-  top: 34%;
-  left: 5%;
-  width: 32%;
-  height: 53%;
+  top: 61%;
+  left: 6%;
+  width: 27%;
+  height: 34%;
   overflow: visible;
   filter: drop-shadow(0 1.2rem 1rem #000e);
   transform: translate(
@@ -480,14 +480,14 @@
 
 .wheel-button-group {
   position: absolute;
-  top: 40%;
+  top: 41%;
   display: flex;
   gap: 0.35rem;
   pointer-events: auto;
 }
 
 .wheel-button-group-left {
-  left: 14%;
+  left: 12%;
 }
 
 .wheel-button-group-right {
@@ -758,16 +758,18 @@
 
   .cockpit-instrument-cluster {
     left: 3%;
-    top: 44%;
+    top: 28%;
     width: 52dvh;
     max-width: 640px;
     height: auto;
   }
 
   .cockpit-steering-wheel {
-    left: 3%;
-    width: 52dvh;
+    left: 4%;
+    top: 50%;
+    width: 47dvh;
     max-width: 640px;
+    height: 45dvh;
   }
 
   .cockpit-paddles {
@@ -777,8 +779,11 @@
   }
 
   .cockpit-pedal {
-    right: 3%;
-    bottom: 5%;
+    right: auto;
+    left: 44%;
+    bottom: 1%;
+    width: clamp(4.5rem, 6vw, 7rem);
+    height: clamp(5rem, 12vh, 7.5rem);
   }
 
   .cockpit-controls-hint {

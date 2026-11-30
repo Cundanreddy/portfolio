@@ -7,7 +7,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import WheelArtwork from './WheelArtwork';
-import WheelButtons from './WheelButtons';
 import {
   shouldReduceMotion,
   subscribeMotionPreference,
@@ -260,7 +259,6 @@ export default function SteeringWheel() {
       >
         <WheelArtwork rotation={rotation} />
       </svg>
-      <WheelButtons />
     </div>
   );
 }
