@@ -6,6 +6,8 @@ import type {
 
 export default class WasmEngineAudio implements EngineAudio {
   async start(): Promise<void> {
+    // TODO: Load /wasm/engine_synth.wasm and add an engine-processor worklet.
+    // Until implemented, keep the PlaceholderEngineAudio fallback active.
     throw new Error(
       'WASM engine audio is not implemented yet; use PlaceholderEngineAudio.',
     );

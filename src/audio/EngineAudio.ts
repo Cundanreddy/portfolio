@@ -1,4 +1,9 @@
-export type EngineAudioEvent = 'shiftUp' | 'shiftDown' | 'limiterHit';
+export type EngineAudioEvent =
+  | 'shiftUp'
+  | 'shiftDown'
+  | 'limiterHit'
+  | 'uiTap'
+  | 'horn';
 
 export interface EngineAudioParams {
   rpm: number;

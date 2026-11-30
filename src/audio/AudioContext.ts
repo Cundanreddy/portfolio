@@ -7,6 +7,7 @@ export interface AudioContextValue {
   setMuted(muted: boolean): void;
   setVolume(volume: number): void;
   setIgnition(on: boolean): Promise<void>;
+  playUiCue(event: 'uiTap' | 'horn'): void;
 }
 
 export const AudioContext = createContext<AudioContextValue | null>(null);

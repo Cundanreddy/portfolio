@@ -198,9 +198,13 @@ export default function AudioProvider({ children }: AudioProviderProps) {
     }
   }, [muted, volume]);
 
+  const playUiCue = useCallback((event: 'uiTap' | 'horn') => {
+    if (!muted && ignition) audioRef.current.onEvent(event);
+  }, [ignition, muted]);
+
   const value = useMemo(
-    () => ({ muted, volume, audioError, setMuted, setVolume, setIgnition }),
-    [audioError, muted, setIgnition, setMuted, setVolume, volume],
+    () => ({ muted, volume, audioError, setMuted, setVolume, setIgnition, playUiCue }),
+    [audioError, muted, setIgnition, setMuted, setVolume, volume, playUiCue],
   );
 
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;

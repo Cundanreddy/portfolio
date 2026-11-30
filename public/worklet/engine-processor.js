@@ -1,4 +1,5 @@
 // Protocol skeleton for a future single-threaded WASM engine renderer.
+// TODO: Load engine_synth.wasm here and call engine_synth_render() for each block.
 // The host sends {type:'params', rpm, throttle, load} and {type:'event', name}.
 class EngineProcessor extends AudioWorkletProcessor {
   constructor() {

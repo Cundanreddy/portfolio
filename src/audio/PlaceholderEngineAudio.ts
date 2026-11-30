@@ -134,9 +134,13 @@ export default class PlaceholderEngineAudio implements EngineAudio {
     } else if (event === 'shiftDown') {
       this.setTemporaryDuck(1.12, 95);
       this.playNoiseBurst(0.06, 0.09);
-    } else {
+    } else if (event === 'limiterHit') {
       this.setTemporaryDuck(0.08, 65);
       this.playNoiseBurst(0.1, 0.045);
+    } else if (event === 'uiTap') {
+      this.playTone(520, 0.025, 0.018);
+    } else if (event === 'horn') {
+      this.playTone(220, 0.18, 0.055);
     }
 
     this.applyEngineGain(context.currentTime);
@@ -317,6 +321,27 @@ export default class PlaceholderEngineAudio implements EngineAudio {
       },
       { once: true },
     );
+  }
+
+  private playTone(frequency: number, durationSeconds: number, level: number): void {
+    if (!this.context || !this.masterGain) return;
+    const context = this.context;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = 'square';
+    oscillator.frequency.value = frequency;
+    gain.gain.value = 0;
+    oscillator.connect(gain);
+    gain.connect(this.masterGain);
+    const now = context.currentTime;
+    gain.gain.setTargetAtTime(level, now, 0.008);
+    gain.gain.setTargetAtTime(0, now + durationSeconds * 0.7, 0.02);
+    oscillator.start(now);
+    oscillator.stop(now + durationSeconds);
+    oscillator.addEventListener('ended', () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    }, { once: true });
   }
 
   private disconnectVoices(): void {
