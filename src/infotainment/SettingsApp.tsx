@@ -17,6 +17,13 @@ import {
   type MotionPreference,
 } from '../theme/uiPreferences';
 import { useEngineAudio } from '../audio/useEngineAudio';
+import {
+  getWindshieldView,
+  setWindshieldView,
+  subscribeWindshieldView,
+  windshieldViewOptions,
+  type WindshieldView,
+} from '../cockpit/windshieldPreference';
 
 const accentOptions: { value: AccentStyle; label: string }[] = [
   { value: 'sport', label: 'Sport' },
@@ -32,6 +39,10 @@ function isMotionPreference(value: string): value is MotionPreference {
   return value === 'system' || value === 'reduced' || value === 'full';
 }
 
+function isWindshieldView(value: string): value is WindshieldView {
+  return windshieldViewOptions.some((option) => option.value === value);
+}
+
 export default function SettingsApp() {
   const { theme, toggleTheme } = useTheme();
   const { audioError } = useEngineAudio();
@@ -41,6 +52,11 @@ export default function SettingsApp() {
     subscribeControlsHint,
     getControlsHintVisible,
     getControlsHintVisible,
+  );
+  const windshieldView = useSyncExternalStore(
+    subscribeWindshieldView,
+    getWindshieldView,
+    getWindshieldView,
   );
 
   useEffect(() => {
@@ -87,6 +103,23 @@ export default function SettingsApp() {
             }}
           >
             {accentOptions.map(({ value, label }) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+        <label className="settings-control-row">
+          <span>
+            <strong>Windshield view</strong>
+            <span>Choose the scene visible through the windshield.</span>
+          </span>
+          <select
+            value={windshieldView}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
+              if (isWindshieldView(value)) setWindshieldView(value);
+            }}
+          >
+            {windshieldViewOptions.map(({ value, label }) => (
               <option key={value} value={value}>{label}</option>
             ))}
           </select>

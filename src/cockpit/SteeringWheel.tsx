@@ -11,6 +11,7 @@ import {
   shouldReduceMotion,
   subscribeMotionPreference,
 } from '../theme/uiPreferences';
+import { useEngineAudio } from '../audio/useEngineAudio';
 
 const rotationLimit = 120;
 const recoilTimeConstantSeconds = 0.7;
@@ -31,6 +32,7 @@ function wheelAngle(event: PointerEvent, element: SVGSVGElement): number {
 }
 
 export default function SteeringWheel() {
+  const { playUiCue } = useEngineAudio();
   const [rotation, setRotation] = useState(0);
   const wheelRef = useRef<SVGSVGElement>(null);
   const rotationRef = useRef(0);
@@ -256,6 +258,12 @@ export default function SteeringWheel() {
         onPointerUp={releasePointer}
         onPointerCancel={releasePointer}
         onLostPointerCapture={releasePointer}
+        onClick={(event) => {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const x = event.clientX - bounds.left - bounds.width / 2;
+          const y = event.clientY - bounds.top - bounds.height / 2;
+          if (Math.hypot(x, y) < bounds.width * 0.13) playUiCue('horn');
+        }}
       >
         <WheelArtwork rotation={rotation} />
       </svg>

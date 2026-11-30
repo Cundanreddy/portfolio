@@ -169,6 +169,19 @@ export default function Cluster() {
   }, []);
 
   useEffect(() => {
+    if (!snapshot.limiter || shouldReduceMotion()) return;
+    const stage = document.querySelector('.cockpit-stage');
+    stage?.classList.add('is-redline-shaking');
+    const timeout = window.setTimeout(() => {
+      stage?.classList.remove('is-redline-shaking');
+    }, 280);
+    return () => {
+      window.clearTimeout(timeout);
+      stage?.classList.remove('is-redline-shaking');
+    };
+  }, [snapshot.limiter]);
+
+  useEffect(() => {
     let timeout: number | undefined;
     const unsubscribe = engineStore.subscribeEvents((event) => {
       if (event.type !== 'shiftUp' && event.type !== 'shiftDown') return;
@@ -369,6 +382,9 @@ export default function Cluster() {
           0
         </text>
       </svg>
+      <div className="cluster-live-status" role="status" aria-live="polite" aria-atomic="true">
+        {snapshot.ignition ? `Gear ${snapshot.gear}` : 'Parked'}
+      </div>
       {debugVisible && <DebugPanel ignition={snapshot.ignition} />}
     </>
   );

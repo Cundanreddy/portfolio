@@ -1,28 +1,38 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { createHashRouter } from 'react-router-dom';
 import AppWindow from '../infotainment/AppWindow';
 import { infotainmentApps } from '../infotainment/apps';
 import Launcher from '../infotainment/Launcher';
-import ContactApp from '../infotainment/apps/ContactApp';
-import MapsApp from '../infotainment/apps/MapsApp';
-import MediaApp from '../infotainment/apps/MediaApp';
-import ProjectsApp from '../infotainment/apps/ProjectsApp';
-import ResumeApp from '../infotainment/apps/ResumeApp';
-import SkillsApp from '../infotainment/apps/SkillsApp';
-import SettingsApp from '../infotainment/SettingsApp';
 import MainLayout from '../layouts/MainLayout';
 
+const PlainLayout = lazy(() => import('../layouts/PlainLayout'));
+const ContactApp = lazy(() => import('../infotainment/apps/ContactApp'));
+const MapsApp = lazy(() => import('../infotainment/apps/MapsApp'));
+const MediaApp = lazy(() => import('../infotainment/apps/MediaApp'));
+const ProjectsApp = lazy(() => import('../infotainment/apps/ProjectsApp'));
+const ResumeApp = lazy(() => import('../infotainment/apps/ResumeApp'));
+const SkillsApp = lazy(() => import('../infotainment/apps/SkillsApp'));
+const SettingsApp = lazy(() => import('../infotainment/SettingsApp'));
+
 const appElements: Record<string, ReactNode> = {
-  '/resume': <ResumeApp />,
-  '/projects': <ProjectsApp />,
-  '/skills': <SkillsApp />,
-  '/media': <MediaApp />,
-  '/contact': <ContactApp />,
-  '/maps': <MapsApp />,
-  '/settings': <SettingsApp />,
+  '/resume': <Suspense fallback={null}><ResumeApp /></Suspense>,
+  '/projects': <Suspense fallback={null}><ProjectsApp /></Suspense>,
+  '/skills': <Suspense fallback={null}><SkillsApp /></Suspense>,
+  '/media': <Suspense fallback={null}><MediaApp /></Suspense>,
+  '/contact': <Suspense fallback={null}><ContactApp /></Suspense>,
+  '/maps': <Suspense fallback={null}><MapsApp /></Suspense>,
+  '/settings': <Suspense fallback={null}><SettingsApp /></Suspense>,
 };
 
 const router = createHashRouter([
+  {
+    path: '/plain',
+    element: (
+      <Suspense fallback={<main className="plain-loading">Loading resume…</main>}>
+        <PlainLayout />
+      </Suspense>
+    ),
+  },
   {
     path: '/',
     element: <MainLayout />,

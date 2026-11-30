@@ -68,6 +68,10 @@ export default function Pedal() {
         '--pedal-press',
         currentThrottleRef.current.toString(),
       );
+      document.querySelector('.cockpit-stage')?.style.setProperty(
+        '--pedal-press',
+        currentThrottleRef.current.toString(),
+      );
     }
 
     if (

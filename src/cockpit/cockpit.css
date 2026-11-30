@@ -22,7 +22,9 @@
   color: #e7eef0;
   background: #101719;
   font-family: var(--font-sans);
-  box-shadow: 0 2rem 7rem #000b;
+  box-shadow:
+    0 2rem 7rem #000b,
+    inset 0 0 8rem rgb(0 0 0 / 28%);
 }
 
 .cockpit-stage.is-expanded {
@@ -93,10 +95,30 @@
     linear-gradient(180deg, #1c2427 0%, #111719 43%, #080c0e 100%);
   box-shadow:
     0 -12px 30px #030607cc,
+    0 calc(-8px - var(--pedal-press, 0) * 10px) 2.2rem var(--accent-glow),
     inset 0 16px 24px #ffffff08,
     inset 0 -35px 48px #000b;
   transform: rotate(var(--wheel-skew, 0deg));
   transition: transform 160ms ease-out;
+}
+
+.cockpit-stage.is-redline-shaking {
+  animation: cockpit-redline-shake 70ms linear 4;
+}
+
+@keyframes cockpit-redline-shake {
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.cluster-live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .cockpit-dashboard-top {
@@ -828,7 +850,8 @@
     transition: none;
   }
 
-  :root:not([data-reduce-motion="false"]) .cockpit-expanded-dimmer {
+  :root:not([data-reduce-motion="false"]) .cockpit-expanded-dimmer,
+  :root:not([data-reduce-motion="false"]) .cockpit-stage.is-redline-shaking {
     animation-duration: 1ms;
   }
 }
