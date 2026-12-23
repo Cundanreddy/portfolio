@@ -161,6 +161,7 @@
 
 .resume-timeline ul {
   display: grid;
+  list-style: disc;
   gap: 0.4em;
   margin: 0;
   padding-left: 1.1em;
