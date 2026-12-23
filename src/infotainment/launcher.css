@@ -1,6 +1,7 @@
 .infotainment-launcher {
   display: grid;
   min-height: 100%;
+  flex-shrink: 0;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 1em;
   padding: 0.4em 1.1em 0.6em;

@@ -92,13 +92,13 @@ export default function ProjectsApp() {
                     {project.tags.slice(0, 4).map((tag) => <span key={tag}>{tag}</span>)}
                     {project.tags.length > 4 && <span>+{project.tags.length - 4}</span>}
                   </span>
+                  {isVisibleContent(project.status) && (
+                    <span className="project-status">
+                      {project.status}
+                      <TODOBadge value={project.status} />
+                    </span>
+                  )}
                 </span>
-                {isVisibleContent(project.status) && (
-                  <span className="project-status">
-                    {project.status}
-                    <TODOBadge value={project.status} />
-                  </span>
-                )}
                 <FiArrowUpRight className="project-card-arrow" aria-hidden="true" />
               </button>
             </li>

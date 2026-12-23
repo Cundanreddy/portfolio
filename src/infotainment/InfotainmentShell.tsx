@@ -81,7 +81,7 @@ export default function InfotainmentShell({
           <span className="infotainment-standby-state">System standby</span>
           <span className="infotainment-standby-cta">
             <span className="cta-desktop">Press <kbd>START</kbd> on the console to power on</span>
-            <span className="cta-touch">Tap <kbd>START</kbd> below to power on</span>
+            <span className="cta-touch">Press <kbd>START</kbd> below to power on</span>
           </span>
         </div>
       )}

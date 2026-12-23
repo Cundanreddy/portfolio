@@ -417,7 +417,7 @@
   display: none;
 }
 
-@media (pointer: coarse) {
+@media (max-width: 767px), (orientation: portrait) {
   .cta-desktop {
     display: none;
   }

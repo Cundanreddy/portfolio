@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react';
+import { FiChevronsDown, FiChevronsUp, FiPower } from 'react-icons/fi';
 import { engineStore } from '../engine/store';
 import { useEngineAudio } from '../audio/useEngineAudio';
+import MiniCluster from './MiniCluster';
 import Pedal from './Pedal';
 
 export default function CompactControls() {
@@ -13,13 +15,15 @@ export default function CompactControls() {
 
   return (
     <div className="cockpit-compact-controls">
+      <MiniCluster />
       <button
         type="button"
         className="compact-control compact-paddle mobile-control"
         aria-label="Downshift"
         onClick={engineStore.shiftDown}
       >
-        − PADDLE
+        <FiChevronsDown aria-hidden="true" />
+        Shift
       </button>
       <button
         type="button"
@@ -28,6 +32,7 @@ export default function CompactControls() {
         aria-pressed={ignition}
         onClick={() => void setIgnition(!ignition)}
       >
+        <FiPower aria-hidden="true" />
         {ignition ? 'STOP' : 'START'}
       </button>
       <button
@@ -36,7 +41,8 @@ export default function CompactControls() {
         aria-label="Upshift"
         onClick={engineStore.shiftUp}
       >
-        + PADDLE
+        Shift
+        <FiChevronsUp aria-hidden="true" />
       </button>
       <Pedal />
     </div>

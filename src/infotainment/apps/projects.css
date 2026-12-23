@@ -119,9 +119,7 @@
 }
 
 .project-card .project-status {
-  position: absolute;
-  right: 1em;
-  bottom: 0.9em;
+  margin-top: 0.2em;
 }
 
 .project-status > span:first-child {
