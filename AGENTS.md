@@ -30,7 +30,8 @@ QUALITY RULES
   respects prefers-reduced-motion.
 - Audio never starts without a user gesture and always has a visible mute control.
 - Mobile portrait must work (simplified layout, see Phase 2).
-- Prefer small focused components (<200 lines). No giant files.
+- Performance first: optimise for runtime speed and load time. File length is not a
+  constraint; split code only when it helps performance, reuse or clarity.
 - After each task: run `npm run build` and `npm run lint` and fix all errors.
 - Do not add dependencies unless the phase prompt allows it. Ask first.
 
