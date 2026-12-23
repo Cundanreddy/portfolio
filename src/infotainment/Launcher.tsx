@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { FiDownload, FiArrowRight, FiAlignLeft } from 'react-icons/fi';
+import { FiDownload, FiArrowRight, FiAlignLeft, FiGift } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
 import { resumePdfUrl } from '../data/resume';
@@ -57,6 +57,10 @@ export default function Launcher() {
             <FiDownload aria-hidden="true" />
             PDF
           </a>
+          <Link className="app-secondary-button" to="/wishlist">
+            <FiGift aria-hidden="true" />
+            Wishlist
+          </Link>
         </div>
       </section>
 

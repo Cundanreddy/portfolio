@@ -6,6 +6,7 @@ import Launcher from '../infotainment/Launcher';
 import MainLayout from '../layouts/MainLayout';
 
 const PlainLayout = lazy(() => import('../layouts/PlainLayout'));
+const WishlistPage = lazy(() => import('../pages/wishlist/WishlistPage'));
 const ContactApp = lazy(() => import('../infotainment/apps/ContactApp'));
 const MapsApp = lazy(() => import('../infotainment/apps/MapsApp'));
 const MediaApp = lazy(() => import('../infotainment/apps/MediaApp'));
@@ -30,6 +31,14 @@ const router = createHashRouter([
     element: (
       <Suspense fallback={<main className="plain-loading">Loading resume…</main>}>
         <PlainLayout />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/wishlist',
+    element: (
+      <Suspense fallback={<main className="plain-loading">Loading wishlist…</main>}>
+        <WishlistPage />
       </Suspense>
     ),
   },

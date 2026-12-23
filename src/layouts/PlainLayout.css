@@ -353,3 +353,14 @@
     color: #000;
   }
 }
+
+.plain-topbar-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media print {
+  .plain-topbar-links {
+    display: none;
+  }
+}

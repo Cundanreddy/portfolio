@@ -41,7 +41,10 @@ export default function PlainLayout() {
             <button key={id} type="button" onClick={() => scrollTo(id)}>{label}</button>
           ))}
         </nav>
-        <Link className="plain-button plain-button-ghost" to="/">Open cockpit</Link>
+        <div className="plain-topbar-links">
+          <Link className="plain-button plain-button-ghost" to="/wishlist">Wishlist</Link>
+          <Link className="plain-button plain-button-ghost" to="/">Open cockpit</Link>
+        </div>
       </header>
 
       <main>
