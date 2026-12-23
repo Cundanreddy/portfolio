@@ -6,6 +6,9 @@ import { education, experience, resumePdfUrl, resumeSummary } from '../data/resu
 import { projects } from '../data/projects';
 import { skillCategories } from '../data/skills';
 import { mediaTracks } from '../data/media';
+import { isVisibleContent } from '../data/isPlaceholder';
+
+const visibleTracks = mediaTracks.filter(({ title }) => isVisibleContent(title));
 import { shouldReduceMotion } from '../theme/uiPreferences';
 import './PlainLayout.css';
 
@@ -84,12 +87,14 @@ export default function PlainLayout() {
           ))}
         </section>
 
-        <section id="media" aria-labelledby="plain-media-heading" tabIndex={-1}>
-          <h2 id="plain-media-heading">Media & interests</h2>
-          {mediaTracks.map((track) => (
-            <article className="plain-entry" key={track.id}><h3>{track.title}</h3><p>{track.creator}</p><p>{track.note}</p></article>
-          ))}
-        </section>
+        {visibleTracks.length > 0 && (
+          <section id="media" aria-labelledby="plain-media-heading" tabIndex={-1}>
+            <h2 id="plain-media-heading">Media & interests</h2>
+            {visibleTracks.map((track) => (
+              <article className="plain-entry" key={track.id}><h3>{track.title}</h3><p>{track.creator}</p><p>{track.note}</p></article>
+            ))}
+          </section>
+        )}
 
         <section id="contact" aria-labelledby="plain-contact-heading" tabIndex={-1}>
           <h2 id="plain-contact-heading">Contact</h2>

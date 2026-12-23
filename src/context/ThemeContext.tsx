@@ -12,10 +12,10 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 function readThemePreference(): Theme {
   try {
     const savedTheme = localStorage.getItem('theme');
-    return savedTheme === 'dark' || savedTheme === 'night' ? 'night' : 'day';
+    return savedTheme === 'light' || savedTheme === 'day' ? 'day' : 'night';
   } catch (error) {
     console.warn('Unable to read theme preference.', error);
-    return 'day';
+    return 'night';
   }
 }
 

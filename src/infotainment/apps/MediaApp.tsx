@@ -3,6 +3,9 @@ import { FiPause, FiPlay } from 'react-icons/fi';
 import { mediaTracks } from '../../data/media';
 import EmptyState from './EmptyState';
 import TODOBadge from './TODOBadge';
+import { isVisibleContent } from '../../data/isPlaceholder';
+
+const visibleTracks = mediaTracks.filter(({ title }) => isVisibleContent(title));
 
 export default function MediaApp() {
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -16,9 +19,9 @@ export default function MediaApp() {
         </div>
         <span className="media-cosmetic-note">Player controls are visual only</span>
       </header>
-      {mediaTracks.length ? (
+      {visibleTracks.length ? (
         <ol className="media-track-list">
-          {mediaTracks.map((track, index) => {
+          {visibleTracks.map((track, index) => {
             const isPlaying = playingId === track.id;
             return (
               <li className={`media-track${isPlaying ? ' is-playing' : ''}`} key={track.id}>
@@ -56,11 +59,8 @@ export default function MediaApp() {
           })}
         </ol>
       ) : (
-        <EmptyState title="No media added" message="Add playlist entries in src/data/media.ts." />
+        <EmptyState title="Nothing queued yet" message="Playlist coming soon." />
       )}
-      <p className="media-placeholder-note">
-        Playlist and interests are data-only placeholders until you add your own content.
-      </p>
     </section>
   );
 }

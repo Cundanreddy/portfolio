@@ -5,6 +5,7 @@ import { profile } from '../../data/profile';
 import { skillCategories } from '../../data/skills';
 import EmptyState from './EmptyState';
 import TODOBadge from './TODOBadge';
+import { isVisibleContent } from '../../data/isPlaceholder';
 
 export default function ResumeApp() {
   const email = contacts.find(({ id }) => id === 'email');
@@ -36,10 +37,12 @@ export default function ResumeApp() {
                 {label}
               </a>
             ))}
-          <span>
-            {profile.location}
-            <TODOBadge value={profile.location} />
-          </span>
+          {isVisibleContent(profile.location) && (
+            <span>
+              {profile.location}
+              <TODOBadge value={profile.location} />
+            </span>
+          )}
         </div>
       </header>
 

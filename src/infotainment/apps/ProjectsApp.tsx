@@ -3,6 +3,7 @@ import { FiArrowLeft, FiExternalLink } from 'react-icons/fi';
 import { projects } from '../../data/projects';
 import EmptyState from './EmptyState';
 import TODOBadge from './TODOBadge';
+import { isVisibleContent } from '../../data/isPlaceholder';
 
 export default function ProjectsApp() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -30,11 +31,13 @@ export default function ProjectsApp() {
         <p className="app-eyebrow">PROJECT FILE</p>
         <h2 id="project-title">{selectedProject.title}</h2>
         <p className="project-summary">{selectedProject.summary}</p>
+        {isVisibleContent(selectedProject.status) && (
         <p className="project-status">
           <span>Status</span>
           {selectedProject.status}
           <TODOBadge value={selectedProject.status} />
         </p>
+        )}
         <h3>Details</h3>
         {selectedProject.description.length ? (
           <ul className="project-description">
@@ -111,10 +114,12 @@ export default function ProjectsApp() {
             >
               <span className="project-card-topline">
                 <span>PROJECT / {project.id.toUpperCase()}</span>
-                <span className="project-status">
-                  {project.status}
-                  <TODOBadge value={project.status} />
-                </span>
+                {isVisibleContent(project.status) && (
+                  <span className="project-status">
+                    {project.status}
+                    <TODOBadge value={project.status} />
+                  </span>
+                )}
               </span>
               <strong>{project.title}</strong>
               <span className="project-card-summary">{project.summary}</span>
