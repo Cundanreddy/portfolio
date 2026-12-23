@@ -9,6 +9,7 @@ export interface EngineAudioParams {
   rpm: number;
   throttle: number;
   load: number;
+  speedKph: number;
 }
 
 export interface EngineAudio {

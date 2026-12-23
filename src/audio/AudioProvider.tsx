@@ -10,6 +10,11 @@ import { engineConfig } from '../engine/config';
 import { engineStore } from '../engine/store';
 import { AudioContext } from './AudioContext';
 import type { EngineAudio } from './EngineAudio';
+import {
+  readEngineSoundPreference,
+  saveEngineSoundPreference,
+  type EngineSoundId,
+} from './engineSounds';
 import { createEngineAudio } from './index';
 import PlaceholderEngineAudio from './PlaceholderEngineAudio';
 
@@ -46,9 +51,9 @@ interface AudioProviderProps {
 }
 
 export default function AudioProvider({ children }: AudioProviderProps) {
-  const [initialAudio] = useState(createEngineAudio);
+  const [engineSound, setEngineSoundState] = useState(readEngineSoundPreference);
+  const [initialAudio] = useState(() => createEngineAudio(engineSound));
   const audioRef = useRef<EngineAudio>(initialAudio);
-  const fallbackRef = useRef<PlaceholderEngineAudio | null>(null);
   const disposeTimerRef = useRef<number | null>(null);
   const [muted, setMutedState] = useState(readMutedPreference);
   const [volume, setVolumeState] = useState(readVolumePreference);
@@ -112,6 +117,7 @@ export default function AudioProvider({ children }: AudioProviderProps) {
         rpm: live.rpm,
         throttle: live.throttle,
         load: Math.min(1, Math.max(0, live.throttle * 0.75 + speedLoad * 0.25)),
+        speedKph: live.speedKph,
       });
     };
 
@@ -149,9 +155,6 @@ export default function AudioProvider({ children }: AudioProviderProps) {
     return () => {
       disposeTimerRef.current = window.setTimeout(() => {
         audioRef.current.dispose();
-        if (fallbackRef.current !== audioRef.current) {
-          fallbackRef.current?.dispose();
-        }
         disposeTimerRef.current = null;
       }, 0);
     };
@@ -168,28 +171,22 @@ export default function AudioProvider({ children }: AudioProviderProps) {
     setVolumeState(boundedVolume);
   }, []);
 
-  const setIgnition = useCallback(async (on: boolean) => {
-    setAudioError(null);
-    if (!on) {
-      engineStore.setIgnition(false);
-      audioRef.current.stop();
-      fallbackRef.current?.stop();
-      return;
-    }
-
-    engineStore.setIgnition(true);
+  // Starts the given audio; if it fails, disposes it and switches to the
+  // placeholder synth so the cockpit is never silent.
+  const startAudio = useCallback(async (audio: EngineAudio) => {
     try {
-      await audioRef.current.start();
+      await audio.start();
     } catch (primaryError) {
       console.error('Engine audio startup failed; trying placeholder audio.', primaryError);
+      if (audioRef.current !== audio) return;
+      audio.dispose();
       const fallback = new PlaceholderEngineAudio();
       fallback.setMuted(muted);
       fallback.setVolume(volume);
-      fallbackRef.current = fallback;
+      audioRef.current = fallback;
       try {
         await fallback.start();
-        audioRef.current = fallback;
-        setAudioError(null);
+        setAudioError('The selected engine sound could not start; using the synth.');
       } catch (fallbackError) {
         const message = errorMessage(fallbackError);
         console.error('Placeholder engine audio could not start.', fallbackError);
@@ -198,13 +195,52 @@ export default function AudioProvider({ children }: AudioProviderProps) {
     }
   }, [muted, volume]);
 
+  const setIgnition = useCallback(async (on: boolean) => {
+    setAudioError(null);
+    if (!on) {
+      engineStore.setIgnition(false);
+      audioRef.current.stop();
+      return;
+    }
+
+    engineStore.setIgnition(true);
+    await startAudio(audioRef.current);
+  }, [startAudio]);
+
+  const setEngineSound = useCallback((nextSound: EngineSoundId) => {
+    setEngineSoundState(nextSound);
+    saveEngineSoundPreference(nextSound);
+    setAudioError(null);
+
+    const previous = audioRef.current;
+    const next = createEngineAudio(nextSound);
+    next.setMuted(muted);
+    next.setVolume(volume);
+    audioRef.current = next;
+    previous.stop();
+    window.setTimeout(() => previous.dispose(), 400);
+
+    // Called from a click, so starting here keeps the user-gesture rule.
+    if (engineStore.getSnapshot().ignition) void startAudio(next);
+  }, [muted, startAudio, volume]);
+
   const playUiCue = useCallback((event: 'uiTap' | 'horn') => {
     if (!muted && ignition) audioRef.current.onEvent(event);
   }, [ignition, muted]);
 
   const value = useMemo(
-    () => ({ muted, volume, audioError, setMuted, setVolume, setIgnition, playUiCue }),
-    [audioError, muted, setIgnition, setMuted, setVolume, volume, playUiCue],
+    () => ({
+      muted,
+      volume,
+      audioError,
+      engineSound,
+      setEngineSound,
+      setMuted,
+      setVolume,
+      setIgnition,
+      playUiCue,
+    }),
+    [audioError, engineSound, muted, setEngineSound, setIgnition, setMuted, setVolume, volume, playUiCue],
   );
 
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;
