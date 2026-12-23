@@ -1,19 +1,24 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import CabinFrame from './CabinFrame';
 import CenterConsole from './CenterConsole';
 import CockpitDashboard from './CockpitDashboard';
 import CompactControls from './CompactControls';
+import ControlsHint from './ControlsHint';
 import Cluster from './Cluster';
 import PaddleShifters from './PaddleShifters';
 import ScreenSlot from './ScreenSlot';
 import SteeringWheel from './SteeringWheel';
 import Windshield from './Windshield';
 import { useInfotainment } from '../infotainment/useInfotainment';
+import { engineStore } from '../engine/store';
 import {
   shouldReduceMotion,
   subscribeMotionPreference,
 } from '../theme/uiPreferences';
 import './cockpit.css';
+import './cockpit-controls.css';
+import './cluster.css';
+import './cockpit-mobile.css';
 
 interface CockpitStageProps {
   children: ReactNode;
@@ -22,6 +27,11 @@ interface CockpitStageProps {
 export default function CockpitStage({ children }: CockpitStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const { expanded } = useInfotainment();
+  const { ignition } = useSyncExternalStore(
+    engineStore.subscribe,
+    engineStore.getSnapshot,
+    engineStore.getSnapshot,
+  );
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -60,19 +70,20 @@ export default function CockpitStage({ children }: CockpitStageProps) {
   return (
     <main className={`cockpit-viewport${expanded ? ' is-expanded' : ''}`}>
       <div
-        className={`cockpit-stage${expanded ? ' is-expanded' : ''}`}
+        className={`cockpit-stage${expanded ? ' is-expanded' : ''}${ignition ? ' is-ignition-on' : ''}`}
         ref={stageRef}
       >
         <Windshield />
         <CabinFrame />
         <CockpitDashboard />
+        {expanded && <div className="cockpit-expanded-dimmer" aria-hidden="true" />}
+        <ScreenSlot>{children}</ScreenSlot>
         <Cluster />
         <PaddleShifters />
         <SteeringWheel />
         <CenterConsole />
-        {expanded && <div className="cockpit-expanded-dimmer" aria-hidden="true" />}
-        <ScreenSlot>{children}</ScreenSlot>
         <CompactControls />
+        <ControlsHint />
       </div>
     </main>
   );

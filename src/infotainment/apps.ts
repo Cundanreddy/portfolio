@@ -6,8 +6,8 @@ import {
   FiMap,
   FiPhone,
   FiSettings,
-  type IconType,
 } from 'react-icons/fi';
+import type { IconType } from 'react-icons';
 
 export interface InfotainmentApp {
   path: string;

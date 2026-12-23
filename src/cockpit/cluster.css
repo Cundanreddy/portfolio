@@ -1,0 +1,208 @@
+/* Instrument cluster: sits above the wheel rim, centred on the wheel. */
+.cockpit-instrument-cluster {
+  z-index: 3;
+  top: 25%;
+  left: 9%;
+  width: 26%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 1rem 1.2rem #000c);
+  font-variant-numeric: tabular-nums;
+}
+
+.cockpit-instrument-cluster.cockpit-parallax {
+  transform: translate(calc(var(--parallax-x) * 0.12), calc(var(--parallax-y) * 0.1));
+}
+
+.cluster-hood {
+  stroke: #2b3438;
+  stroke-width: 3;
+}
+
+.cluster-gauge-bezel {
+  fill: none;
+  stroke: #1c2427;
+  stroke-width: 3;
+}
+
+.cluster-gauge-face {
+  stroke: #0b1012;
+  stroke-width: 2;
+}
+
+.cluster-gauge-track {
+  fill: none;
+  stroke: #1d272b;
+  stroke-width: 8;
+}
+
+.cluster-redline-track {
+  fill: none;
+  stroke: rgb(255 91 80 / 35%);
+  stroke-width: 8;
+}
+
+.cluster-gauge-active {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+
+.cluster-gauge-active-red {
+  stroke: #ff5b50;
+  filter: drop-shadow(0 0 5px rgb(255 91 80 / 70%));
+}
+
+/* Thin gaps turn the arcs into LED-like segments. */
+.cluster-gauge-segments {
+  fill: none;
+  stroke: #070b0c;
+  stroke-width: 10;
+  stroke-dasharray: 1.6 13.8;
+}
+
+.cluster-tick {
+  stroke: #4c5c61;
+  stroke-width: 1.2;
+}
+
+.cluster-tick-major {
+  stroke: #c9d8db;
+  stroke-width: 2.4;
+}
+
+.cluster-label {
+  fill: #a9bcc0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cluster-needle {
+  transform-box: view-box;
+  transition: none;
+}
+
+.cluster-needle-blade {
+  fill: #f5fbfc;
+  filter: drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 1px #fff);
+}
+
+.cluster-needle-cap {
+  fill: #101719;
+  stroke: #56656a;
+  stroke-width: 2;
+}
+
+.cluster-readout {
+  fill: #f1f6f7;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.cluster-unit {
+  fill: #74878c;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+}
+
+.cluster-gear {
+  fill: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 56px;
+  font-weight: 700;
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+.cluster-gear.is-flashing {
+  animation: cluster-shift-flash 550ms var(--ease-out-quint);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cluster-gear.shift-up {
+  fill: #b7ffda;
+}
+
+.cluster-gear.shift-down {
+  fill: #ffdda0;
+}
+
+@keyframes cluster-shift-flash {
+  35% {
+    filter: drop-shadow(0 0 14px var(--accent));
+    transform: scale(1.22);
+  }
+}
+
+.cluster-status {
+  fill: #8fa3a8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+}
+
+.cockpit-instrument-cluster.is-limiter .cluster-status {
+  fill: #ff7a70;
+}
+
+.cluster-display {
+  fill: #070b0d;
+  stroke: #233034;
+  stroke-width: 1.2;
+}
+
+.cluster-small-readout {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cluster-odo {
+  fill: #6f8186;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+/* Ignition off: a dark, etched cluster that wakes up on START. */
+.cluster-gauge,
+.cluster-center {
+  transition: opacity var(--dur-slow) var(--ease-out-quint);
+}
+
+.cockpit-instrument-cluster.is-ignition-off .cluster-gauge,
+.cockpit-instrument-cluster.is-ignition-off .cluster-center > :not(.cluster-gear) {
+  opacity: 0.08;
+}
+
+.cockpit-instrument-cluster.is-ignition-off .cluster-gear {
+  fill: #5d7277;
+  filter: none;
+  opacity: 0.6;
+}
+
+.cluster-live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduce-motion="false"]) .cluster-gear.is-flashing {
+    animation: none;
+  }
+}
+
+[data-reduce-motion="true"] .cluster-gear.is-flashing {
+  animation: none !important;
+}

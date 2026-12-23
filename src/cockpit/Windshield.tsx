@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from 'react';
+import RoadLayer from './RoadLayer';
+import { sceneViewBox } from './sceneGeometry';
 import { getWindshieldView, subscribeWindshieldView } from './windshieldPreference';
+import { roadColors } from './roadColors';
 import { WindshieldScene } from './windshieldViews';
 
 export default function Windshield() {
@@ -8,15 +11,17 @@ export default function Windshield() {
     getWindshieldView,
     getWindshieldView,
   );
+  const colors = roadColors[view];
 
   return (
     <svg
       className="cockpit-windshield cockpit-parallax"
-      viewBox="0 0 1920 1080"
-      preserveAspectRatio="none"
+      viewBox={sceneViewBox}
+      preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
     >
       <WindshieldScene view={view} />
+      <RoadLayer markColor={colors.mark} postColor={colors.post} />
     </svg>
   );
 }

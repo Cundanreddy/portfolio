@@ -2,16 +2,10 @@ import {
   useCallback,
   useEffect,
   useRef,
-  useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { navBack, navHome, navSelect } from '../infotainment/nav';
 import { engineStore } from '../engine/store';
-import {
-  getControlsHintVisible,
-  setControlsHintVisible,
-  subscribeControlsHint,
-} from './controlsHint';
 
 const throttleRampSeconds = 0.6;
 
@@ -33,11 +27,6 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
 }
 
 export default function Pedal() {
-  const hintVisible = useSyncExternalStore(
-    subscribeControlsHint,
-    getControlsHintVisible,
-    getControlsHintVisible,
-  );
   const pedalRef = useRef<HTMLButtonElement>(null);
   const activePointerIdRef = useRef<number | null>(null);
   const pressedKeysRef = useRef(new Set<string>());
@@ -68,7 +57,7 @@ export default function Pedal() {
         '--pedal-press',
         currentThrottleRef.current.toString(),
       );
-      document.querySelector('.cockpit-stage')?.style.setProperty(
+      document.querySelector<HTMLElement>('.cockpit-stage')?.style.setProperty(
         '--pedal-press',
         currentThrottleRef.current.toString(),
       );
@@ -191,8 +180,7 @@ export default function Pedal() {
   };
 
   return (
-    <>
-      <button
+    <button
         ref={pedalRef}
         type="button"
         className="cockpit-pedal"
@@ -210,24 +198,5 @@ export default function Pedal() {
           <span />
         </span>
       </button>
-      {hintVisible && (
-        <aside className="cockpit-controls-hint" aria-label="Keyboard controls">
-          <button
-            type="button"
-            className="cockpit-controls-hint-dismiss"
-            aria-label="Dismiss controls hint"
-            onClick={() => setControlsHintVisible(false)}
-          >
-            ×
-          </button>
-          <strong>Controls</strong>
-          <span>Hold ↑ · throttle</span>
-          <span>X / ] · upshift</span>
-          <span>Z / [ · downshift</span>
-          <span>← / → · steer · Enter · select</span>
-          <span>Esc · back · H · home</span>
-        </aside>
-      )}
-    </>
   );
 }

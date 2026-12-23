@@ -29,7 +29,7 @@ export default function PaddleShifters() {
           if (event.detail === 0) engineStore.shiftDown();
         }}
       >
-        −
+        <span aria-hidden="true">−</span>
       </button>
       <button
         type="button"
@@ -48,7 +48,7 @@ export default function PaddleShifters() {
           if (event.detail === 0) engineStore.shiftUp();
         }}
       >
-        +
+        <span aria-hidden="true">+</span>
       </button>
     </div>
   );
