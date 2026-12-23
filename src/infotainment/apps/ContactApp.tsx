@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { FiCheck, FiCopy, FiMail, FiPhone } from 'react-icons/fi';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail, FiPhone, FiSend } from 'react-icons/fi';
 import { contacts, emailAddress } from '../../data/contacts';
-import { shouldReduceMotion } from '../../theme/uiPreferences';
 import EmptyState from './EmptyState';
+import './contact.css';
+
+const icons = { email: FiMail, phone: FiPhone, linkedin: FiLinkedin, github: FiGithub } as const;
+const tints = { email: '#ff8a3d', phone: '#4ade80', linkedin: '#5b9dff', github: '#cbd5e1' } as const;
 
 export default function ContactApp() {
   const [toast, setToast] = useState('');
-  const [dialing, setDialing] = useState(false);
   const toastTimer = useRef<number | null>(null);
-  const dialTimer = useRef<number | null>(null);
 
   useEffect(() => () => {
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
-    if (dialTimer.current !== null) window.clearTimeout(dialTimer.current);
   }, []);
 
   const showToast = (message: string) => {
@@ -21,91 +21,76 @@ export default function ContactApp() {
     toastTimer.current = window.setTimeout(() => {
       setToast('');
       toastTimer.current = null;
-    }, 3500);
+    }, 2800);
   };
 
-  const copyValue = async (value: string) => {
+  const copyValue = async (label: string, value: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      showToast('Copied to clipboard.');
+      showToast(`${label} copied`);
     } catch (error) {
       console.error('Unable to copy contact information.', error);
-      showToast('Copy failed. Check clipboard permissions and try again.');
+      showToast('Copy failed. Check clipboard permissions.');
     }
-  };
-
-  const startEmailDial = () => {
-    if (dialing) return;
-    setDialing(true);
-    const delay = shouldReduceMotion() ? 0 : 650;
-    dialTimer.current = window.setTimeout(() => {
-      dialTimer.current = null;
-      window.location.href = `mailto:${emailAddress}`;
-    }, delay);
   };
 
   return (
     <section className="portfolio-app contact-app" aria-labelledby="contact-heading">
-      <header className="app-section-heading">
+      <header className="contact-hero">
         <div>
-          <p className="app-eyebrow">COMMUNICATIONS / OPEN CHANNEL</p>
-          <h2 id="contact-heading">Contact</h2>
+          <p className="app-eyebrow">Communications</p>
+          <h2 id="contact-heading">Let&apos;s talk</h2>
+          <p>Reach out by email, phone or the links below.</p>
         </div>
+        <a className="app-action-button" href={`mailto:${emailAddress}`}>
+          <FiSend aria-hidden="true" />
+          Email me
+        </a>
       </header>
       {contacts.length ? (
-        <div className="contact-grid">
-          {contacts.map(({ id, label, value, href, copyValue: copied }) => (
-            <article className="contact-card" key={id}>
-              <span className="contact-card-type">{label}</span>
-              <a
-                href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noreferrer' : undefined}
-              >
-                {value}
-              </a>
-              {copied && (
-                <button
-                  type="button"
-                  className="app-secondary-button contact-copy"
-                  onClick={() => void copyValue(copied)}
-                  aria-label={`Copy ${label.toLowerCase()} to clipboard`}
+        <ul className="contact-grid">
+          {contacts.map(({ id, label, value, href, copyValue: copyable }) => {
+            const Icon = icons[id];
+            const external = href.startsWith('http');
+            return (
+              <li className="contact-card" key={id} style={{ '--tile-tint': tints[id] } as CSSProperties}>
+                <a
+                  className="contact-card-link"
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noreferrer' : undefined}
                 >
-                  <FiCopy aria-hidden="true" />
-                  Copy
-                </button>
-              )}
-            </article>
-          ))}
-        </div>
+                  <span className="contact-card-icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className="contact-card-copy">
+                    <span className="contact-card-type">{label}</span>
+                    <span className="contact-card-value">{value}</span>
+                  </span>
+                </a>
+                {copyable && (
+                  <button
+                    type="button"
+                    className="infotainment-icon-button contact-copy"
+                    onClick={() => void copyValue(label, copyable)}
+                    aria-label={`Copy ${label.toLowerCase()} to clipboard`}
+                  >
+                    <FiCopy aria-hidden="true" />
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       ) : (
-        <EmptyState title="No contact methods listed" message="Add contact details in src/data/contacts.ts." />
+        <EmptyState title="No contact methods listed" message="Contact details are on their way." />
       )}
-      <section className={`contact-dial${dialing ? ' is-dialing' : ''}`} aria-labelledby="contact-dial-title">
-        <div className="contact-dial-copy">
-          <p className="app-eyebrow">DIRECT LINE</p>
-          <h3 id="contact-dial-title">Start a conversation</h3>
-          <p>Opens your email app with a new message addressed to {emailAddress}.</p>
-        </div>
-        <button
-          type="button"
-          className="app-action-button contact-call-button"
-          onClick={startEmailDial}
-          disabled={dialing}
-        >
-          {dialing ? <FiMail aria-hidden="true" /> : <FiPhone aria-hidden="true" />}
-          {dialing ? 'Connecting…' : 'Call me'}
-        </button>
-        <span className="contact-dial-display" aria-hidden="true">
-          {dialing ? 'DIALING EMAIL…' : 'READY'}
-        </span>
-      </section>
-      <div className="contact-toast" role="status" aria-live="polite">
+      <div role="status" aria-live="polite">
         {toast && (
-          <>
-            {toast.startsWith('Copied') && <FiCheck aria-hidden="true" />}
+          <span className="app-toast">
+            {toast.endsWith('copied') && <FiCheck aria-hidden="true" />}
             {toast}
-          </>
+          </span>
         )}
       </div>
     </section>

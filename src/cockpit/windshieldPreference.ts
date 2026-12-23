@@ -6,11 +6,11 @@ export type WindshieldView =
   | 'rainy-road';
 
 export const windshieldViewOptions: { value: WindshieldView; label: string }[] = [
-  { value: 'mountain-sunset', label: 'Mountain highway at sunset' },
-  { value: 'city-night', label: 'City skyline at night' },
-  { value: 'forest-road', label: 'Forest road' },
-  { value: 'coastal-road', label: 'Coastal road' },
-  { value: 'rainy-road', label: 'Rainy road' },
+  { value: 'mountain-sunset', label: 'Sunset' },
+  { value: 'city-night', label: 'City' },
+  { value: 'forest-road', label: 'Forest' },
+  { value: 'coastal-road', label: 'Coast' },
+  { value: 'rainy-road', label: 'Rain' },
 ];
 
 const storageKey = 'portfolio.windshieldView';

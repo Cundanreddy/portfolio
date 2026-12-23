@@ -1,0 +1,214 @@
+.route-map {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 120% at 80% 50%, rgb(var(--accent-rgb) / 8%), transparent 70%),
+    var(--color-surface);
+}
+
+.route-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.route-map-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.route-map-river {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-opacity: 0.14;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.route-map-casing {
+  fill: none;
+  stroke: var(--color-surface-3);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.route-map-road {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-opacity: 0.5;
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.route-map-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out-quint);
+}
+
+.route-map-stop {
+  cursor: pointer;
+}
+
+.route-map-halo {
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur-med) ease;
+}
+
+.route-map-dot {
+  fill: var(--color-surface);
+  stroke: var(--color-text-muted);
+  stroke-width: 3;
+  transition: stroke var(--dur-med) ease;
+}
+
+.route-map-stop.is-passed .route-map-dot {
+  stroke: var(--accent);
+}
+
+.route-map-stop.is-selected .route-map-halo {
+  opacity: 0.22;
+}
+
+.route-map-stop.is-selected .route-map-dot {
+  fill: var(--accent);
+}
+
+.route-map-label {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.route-map-stop.is-selected .route-map-label {
+  fill: var(--color-text);
+  font-weight: 700;
+}
+
+.timeline-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.9em;
+}
+
+.route-timeline {
+  display: grid;
+  align-content: start;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-waypoint {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.timeline-waypoint:hover {
+  border-color: var(--color-border-strong);
+}
+
+.timeline-waypoint.is-selected {
+  border-color: rgb(var(--accent-rgb) / 55%);
+  background: rgb(var(--accent-rgb) / 8%);
+}
+
+.timeline-waypoint-icon {
+  display: grid;
+  width: 2.2em;
+  height: 2.2em;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.7em;
+  background: var(--color-surface-2);
+  color: var(--accent-ink);
+}
+
+.timeline-waypoint-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.1em;
+}
+
+.timeline-waypoint-copy strong {
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline-waypoint-copy span {
+  color: var(--color-text-muted);
+  font-size: 0.8em;
+}
+
+.timeline-waypoint-step {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+}
+
+.timeline-detail {
+  display: grid;
+  align-content: start;
+  gap: 0.45em;
+  padding: 1.3em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(100% 100% at 100% 0, rgb(var(--accent-rgb) / 12%), transparent 60%),
+    var(--color-surface);
+}
+
+.timeline-detail .app-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.timeline-detail h3 {
+  font-size: 1.3em !important;
+}
+
+.timeline-detail strong {
+  color: var(--color-text-secondary);
+  font-weight: 550;
+}
+
+.timeline-detail time {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+}
+
+.timeline-detail p:not(.app-eyebrow) {
+  margin-top: 0.4em;
+  color: var(--color-text-secondary);
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+@container screen (max-width: 560px) {
+  .timeline-layout {
+    grid-template-columns: 1fr;
+  }
+}

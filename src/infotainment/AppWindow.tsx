@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from 'react';
 import { FiArrowLeft, FiMaximize2, FiMinimize2 } from 'react-icons/fi';
@@ -11,6 +12,8 @@ import { useInfotainment } from './useInfotainment';
 import { subscribeNav } from './nav';
 import AppErrorBoundary from './apps/AppErrorBoundary';
 import { shouldReduceMotion } from '../theme/uiPreferences';
+import { infotainmentApps } from './apps';
+import './apps/apps.css';
 
 interface AppWindowProps {
   title: string;
@@ -84,10 +87,14 @@ export default function AppWindow({ title, children }: AppWindowProps) {
     };
   }, [location.pathname]);
 
+  const app = infotainmentApps.find(({ path }) => path === location.pathname);
+  const AppIcon = app?.Icon;
+
   return (
     <section
       className={`infotainment-app-window${closing ? ' is-closing' : ''}`}
       aria-labelledby="app-window-title"
+      style={app ? ({ '--tile-tint': app.tint } as CSSProperties) : undefined}
     >
       <header className="infotainment-app-titlebar">
         <button
@@ -98,7 +105,14 @@ export default function AppWindow({ title, children }: AppWindowProps) {
         >
           <FiArrowLeft aria-hidden="true" />
         </button>
-        <h1 id="app-window-title">{title}</h1>
+        <h1 id="app-window-title">
+          {AppIcon && (
+            <span className="app-title-icon" aria-hidden="true">
+              <AppIcon />
+            </span>
+          )}
+          {title}
+        </h1>
         <button
           className="infotainment-icon-button infotainment-expand-button"
           type="button"

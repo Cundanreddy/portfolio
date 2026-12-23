@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { FiPause, FiPlay } from 'react-icons/fi';
+import { FiMusic, FiPause, FiPlay } from 'react-icons/fi';
 import { mediaTracks } from '../../data/media';
-import EmptyState from './EmptyState';
-import TODOBadge from './TODOBadge';
 import { isVisibleContent } from '../../data/isPlaceholder';
+import TODOBadge from './TODOBadge';
+import './media.css';
 
 const visibleTracks = mediaTracks.filter(({ title }) => isVisibleContent(title));
 
@@ -14,10 +14,10 @@ export default function MediaApp() {
     <section className="portfolio-app media-app" aria-labelledby="media-heading">
       <header className="app-section-heading">
         <div>
-          <p className="app-eyebrow">PERSONAL AUDIO / NO TRACKS STREAMED</p>
+          <p className="app-eyebrow">Personal audio</p>
           <h2 id="media-heading">Media</h2>
         </div>
-        <span className="media-cosmetic-note">Player controls are visual only</span>
+        {visibleTracks.length > 0 && <span className="app-section-meta">Visual player only</span>}
       </header>
       {visibleTracks.length ? (
         <ol className="media-track-list">
@@ -25,25 +25,20 @@ export default function MediaApp() {
             const isPlaying = playingId === track.id;
             return (
               <li className={`media-track${isPlaying ? ' is-playing' : ''}`} key={track.id}>
-                <div
-                  className={`media-art media-art-${index % 4}`}
-                  aria-hidden="true"
-                >
-                  <span>{String(index + 1).padStart(2, '0')}</span>
+                <div className={`media-art media-art-${index % 4}`} aria-hidden="true">
+                  {isPlaying ? (
+                    <span className="media-eq"><i /><i /><i /></span>
+                  ) : (
+                    <FiMusic />
+                  )}
                 </div>
                 <div className="media-track-copy">
                   <strong>
                     {track.title}
                     <TODOBadge value={track.title} />
                   </strong>
-                  <span>
-                    {track.creator}
-                    <TODOBadge value={track.creator} />
-                  </span>
-                  <small>
-                    {track.note}
-                    <TODOBadge value={track.note} />
-                  </small>
+                  <span>{track.creator}</span>
+                  <small>{track.note}</small>
                 </div>
                 <button
                   className="media-play-button"
@@ -59,7 +54,13 @@ export default function MediaApp() {
           })}
         </ol>
       ) : (
-        <EmptyState title="Nothing queued yet" message="Playlist coming soon." />
+        <div className="media-empty">
+          <div className="media-empty-disc" aria-hidden="true">
+            <FiMusic />
+          </div>
+          <strong>Nothing queued yet</strong>
+          <p>The playlist is still being curated. Try the engine instead: hold the throttle and shift with the paddles.</p>
+        </div>
       )}
     </section>
   );

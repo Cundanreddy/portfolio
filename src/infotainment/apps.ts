@@ -12,15 +12,19 @@ import type { IconType } from 'react-icons';
 export interface InfotainmentApp {
   path: string;
   title: string;
+  /** One-line description shown on launcher tiles. */
+  caption: string;
   Icon: IconType;
+  /** Icon tint (CarPlay-style colour coding). */
+  tint: string;
 }
 
 export const infotainmentApps: InfotainmentApp[] = [
-  { path: '/resume', title: 'Resume', Icon: FiFileText },
-  { path: '/projects', title: 'Projects', Icon: FiBriefcase },
-  { path: '/skills', title: 'Skills', Icon: FiBarChart2 },
-  { path: '/media', title: 'Media', Icon: FiImage },
-  { path: '/contact', title: 'Phone', Icon: FiPhone },
-  { path: '/maps', title: 'Maps', Icon: FiMap },
-  { path: '/settings', title: 'Settings', Icon: FiSettings },
+  { path: '/resume', title: 'Resume', caption: 'Experience & education', Icon: FiFileText, tint: '#ff8a3d' },
+  { path: '/projects', title: 'Projects', caption: 'Build log', Icon: FiBriefcase, tint: '#5b9dff' },
+  { path: '/skills', title: 'Skills', caption: 'Diagnostics', Icon: FiBarChart2, tint: '#a78bfa' },
+  { path: '/maps', title: 'Maps', caption: 'Career route', Icon: FiMap, tint: '#2dd4bf' },
+  { path: '/contact', title: 'Phone', caption: 'Get in touch', Icon: FiPhone, tint: '#4ade80' },
+  { path: '/media', title: 'Media', caption: 'Now playing', Icon: FiImage, tint: '#f472b6' },
+  { path: '/settings', title: 'Settings', caption: 'Theme & audio', Icon: FiSettings, tint: '#94a3b8' },
 ];

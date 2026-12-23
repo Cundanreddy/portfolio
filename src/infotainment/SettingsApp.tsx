@@ -22,42 +22,34 @@ import {
   setWindshieldView,
   subscribeWindshieldView,
   windshieldViewOptions,
-  type WindshieldView,
 } from '../cockpit/windshieldPreference';
+import SegmentedControl, { type SegmentOption } from './SegmentedControl';
+import './apps/settings.css';
 
-const accentOptions: { value: AccentStyle; label: string }[] = [
-  { value: 'sport', label: 'Sport' },
-  { value: 'luxury', label: 'Luxury' },
-  { value: 'ev', label: 'EV' },
+const accentOptions: SegmentOption<AccentStyle>[] = [
+  { value: 'sport', label: 'Sport', swatch: '#ff8a3d' },
+  { value: 'luxury', label: 'Luxury', swatch: '#d6b57e' },
+  { value: 'ev', label: 'EV', swatch: '#4fd8f0' },
 ];
 
-function isAccentStyle(value: string): value is AccentStyle {
-  return accentOptions.some((option) => option.value === value);
-}
+const motionOptions: SegmentOption<MotionPreference>[] = [
+  { value: 'system', label: 'System' },
+  { value: 'reduced', label: 'Reduced' },
+  { value: 'full', label: 'Full' },
+];
 
-function isMotionPreference(value: string): value is MotionPreference {
-  return value === 'system' || value === 'reduced' || value === 'full';
-}
-
-function isWindshieldView(value: string): value is WindshieldView {
-  return windshieldViewOptions.some((option) => option.value === value);
-}
+const themeOptions: SegmentOption<'day' | 'night'>[] = [
+  { value: 'night', label: 'Night' },
+  { value: 'day', label: 'Day' },
+];
 
 export default function SettingsApp() {
   const { theme, toggleTheme } = useTheme();
   const { audioError } = useEngineAudio();
   const [accent, setAccent] = useState(readAccentStyle);
   const [motion, setMotion] = useState(readMotionPreference);
-  const showControlsHint = useSyncExternalStore(
-    subscribeControlsHint,
-    getControlsHintVisible,
-    getControlsHintVisible,
-  );
-  const windshieldView = useSyncExternalStore(
-    subscribeWindshieldView,
-    getWindshieldView,
-    getWindshieldView,
-  );
+  const showControlsHint = useSyncExternalStore(subscribeControlsHint, getControlsHintVisible, getControlsHintVisible);
+  const windshieldView = useSyncExternalStore(subscribeWindshieldView, getWindshieldView, getWindshieldView);
 
   useEffect(() => {
     applyUiPreferences(accent, motion);
@@ -69,97 +61,56 @@ export default function SettingsApp() {
     <section className="portfolio-app settings-app" aria-labelledby="settings-heading">
       <header className="app-section-heading">
         <div>
-          <p className="app-eyebrow">VEHICLE CONFIGURATION</p>
+          <p className="app-eyebrow">Vehicle configuration</p>
           <h2 id="settings-heading">Settings</h2>
         </div>
       </header>
 
-      <section className="settings-panel" aria-labelledby="display-settings-heading">
-        <h3 id="display-settings-heading">Display & controls</h3>
-        <div className="settings-control-row">
-          <div>
-            <strong>Theme</strong>
-            <span>Current mode: {theme}</span>
-          </div>
-          <button
-            className="app-secondary-button"
-            type="button"
-            aria-pressed={theme === 'night'}
-            onClick={toggleTheme}
-          >
-            Switch to {theme === 'day' ? 'night' : 'day'} mode
-          </button>
-        </div>
-        <label className="settings-control-row">
-          <span>
-            <strong>Accent style</strong>
-            <span>Changes the cockpit accent color.</span>
-          </span>
-          <select
-            value={accent}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              if (isAccentStyle(value)) setAccent(value);
+      <div className="settings-grid">
+        <section className="settings-panel" aria-labelledby="display-settings-heading">
+          <h3 id="display-settings-heading">Display</h3>
+          <SegmentedControl
+            legend="Theme"
+            options={themeOptions}
+            value={theme}
+            onChange={(next) => {
+              if (next !== theme) toggleTheme();
             }}
-          >
-            {accentOptions.map(({ value, label }) => (
-              <option key={value} value={value}>{label}</option>
-            ))}
-          </select>
-        </label>
-        <label className="settings-control-row">
-          <span>
-            <strong>Windshield view</strong>
-            <span>Choose the scene visible through the windshield.</span>
-          </span>
-          <select
-            value={windshieldView}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              if (isWindshieldView(value)) setWindshieldView(value);
-            }}
-          >
-            {windshieldViewOptions.map(({ value, label }) => (
-              <option key={value} value={value}>{label}</option>
-            ))}
-          </select>
-        </label>
-        <label className="settings-control-row">
-          <span>
-            <strong>Motion</strong>
-            <span>Choose an override or follow your system setting.</span>
-          </span>
-          <select
-            value={motion}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              if (isMotionPreference(value)) setMotion(value);
-            }}
-          >
-            <option value="system">System preference</option>
-            <option value="reduced">Reduce motion</option>
-            <option value="full">Full motion</option>
-          </select>
-        </label>
-        <label className="settings-checkbox-row">
-          <span>
-            <strong>Show controls hint</strong>
-            <span>Display keyboard shortcuts near the throttle.</span>
-          </span>
-          <input
-            type="checkbox"
-            checked={showControlsHint}
-            onChange={(event) => setControlsHintVisible(event.currentTarget.checked)}
           />
-        </label>
-      </section>
+          <SegmentedControl legend="Accent" description="Cabin lighting colour" options={accentOptions} value={accent} onChange={setAccent} />
+          <SegmentedControl
+            legend="Windshield"
+            description="Scenery outside"
+            options={windshieldViewOptions}
+            value={windshieldView}
+            onChange={setWindshieldView}
+          />
+        </section>
 
-      <AudioSettings />
-      {audioError && (
-        <p className="settings-error" role="alert">
-          {audioError}
-        </p>
-      )}
+        <section className="settings-panel" aria-labelledby="comfort-settings-heading">
+          <h3 id="comfort-settings-heading">Comfort</h3>
+          <SegmentedControl legend="Motion" description="Animations and parallax" options={motionOptions} value={motion} onChange={setMotion} />
+          <label className="settings-row settings-switch-row">
+            <span className="settings-row-copy">
+              <strong>Keyboard hints</strong>
+              <span>Show the controls pill on desktop</span>
+            </span>
+            <input
+              className="settings-switch"
+              type="checkbox"
+              role="switch"
+              checked={showControlsHint}
+              onChange={(event) => setControlsHintVisible(event.currentTarget.checked)}
+            />
+          </label>
+          <AudioSettings />
+          {audioError && (
+            <p className="settings-error" role="alert">
+              {audioError}
+            </p>
+          )}
+        </section>
+      </div>
 
       <section className="settings-panel settings-about" aria-labelledby="about-site-heading">
         <h3 id="about-site-heading">About this site</h3>

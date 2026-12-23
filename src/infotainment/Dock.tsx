@@ -10,7 +10,7 @@ interface DockProps {
 export default function Dock({ recentPaths }: DockProps) {
   const { pathname } = useLocation();
   const fallbackPaths = infotainmentApps.map(({ path }) => path);
-  const paths = [...new Set([...recentPaths, ...fallbackPaths])].slice(0, 3);
+  const paths = [...new Set([...recentPaths, ...fallbackPaths])].slice(0, 4);
 
   return (
     <nav className="infotainment-dock" aria-label="System navigation">

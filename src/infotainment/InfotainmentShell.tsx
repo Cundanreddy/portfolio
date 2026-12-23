@@ -13,7 +13,8 @@ import { infotainmentApps } from './apps';
 import { subscribeNav } from './nav';
 import StatusBar from './StatusBar';
 import { useInfotainment } from './useInfotainment';
-import './infotainment.css';
+import Monogram from './Monogram';
+import './shell.css';
 
 interface InfotainmentShellProps {
   children: ReactNode;
@@ -75,12 +76,13 @@ export default function InfotainmentShell({
         </>
       ) : (
         <div className="infotainment-standby" role="status">
-          <span className="infotainment-standby-mark" aria-hidden="true">
-            C
-          </span>
+          <Monogram className="infotainment-standby-mark" />
           <strong>CUNDAN OS</strong>
-          <span>SYSTEM STANDBY</span>
-          <span>Press START to power on</span>
+          <span className="infotainment-standby-state">System standby</span>
+          <span className="infotainment-standby-cta">
+            <span className="cta-desktop">Press <kbd>START</kbd> on the console to power on</span>
+            <span className="cta-touch">Tap <kbd>START</kbd> below to power on</span>
+          </span>
         </div>
       )}
     </div>
